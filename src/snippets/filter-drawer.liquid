@@ -26,7 +26,7 @@
 
         {% capture title %}
           <p class="flex items-center gap-2">
-            {{ filter.label }}
+            {{ filter.label | escape }}
             <span data-count class="accent flex h-4 items-center justify-center rounded-[2px] bg-accent-button-bg-hover px-1 text-[10px] {% if filter.active_values.size == 0 or filter.active_values == null %}hidden{% endif %}">{{ filter.active_values.size }}</span>
           </p>
         {% endcapture %}

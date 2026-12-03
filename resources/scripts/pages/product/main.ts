@@ -4,6 +4,12 @@ import Product from '@ts/Shopify/objects/Product';
 import safeSticky from '@utils/safe-sticky';
 import addToCartEvent from 'utils/tracking';
 
+const setButtonLabel = (button: HTMLButtonElement, text: string) => {
+  const label = document.createElement('span');
+  label.textContent = text;
+  button.replaceChildren(label);
+};
+
 const Component: ComponentType = (node, { emitter }) => {
   const data: Product = JSON.parse(node.querySelector('[data-product-json]').textContent);
   const inventory = JSON.parse(node.querySelector('[data-product-inventory]').textContent);
@@ -35,7 +41,7 @@ const Component: ComponentType = (node, { emitter }) => {
             '{{ variant }}',
             variant.title
           );
-          button.innerHTML = `<span>${buttonText}</span>`;
+          setButtonLabel(button, buttonText);
           button.disabled = true;
           if (backInStockButton !== null && button.getAttribute('back-in-stock') === 'sold_out') {
             backInStockButton.hidden = true;
@@ -178,7 +184,7 @@ const Component: ComponentType = (node, { emitter }) => {
             }
           });
 
-          const swatch = node.querySelector(`[data-variant="${value}"]`);
+          const swatch = node.querySelector(`[data-variant="${CSS.escape(value)}"]`);
           swatch?.setAttribute('data-disabled', `${optionDisabled}`);
         });
       });

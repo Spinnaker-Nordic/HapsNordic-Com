@@ -13,13 +13,13 @@
           <label
             class="form__input--checkbox flex items-start justify-between"
           >
-            {{ filter_value.label }}
+            {{ filter_value.label | escape }}
             <div class="flex items-center gap-2">
               <span class="text-xs">{{ filter_value.count }}</span>
               <input
                 type="checkbox"
                 name="{{ filter_value.param_name }}"
-                value="{{ filter_value.value }}"
+                value="{{ filter_value.value | escape }}"
                 {% if filter_value.active %}
                   checked="checked"
                 {% endif %}

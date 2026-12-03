@@ -38,7 +38,7 @@
           class="w-full cursor-pointer rounded border-none bg-accent-1-bg bg-none py-5 px-4"
         >
           {% for variant in variants %}
-            <option value="{{ variant.id }}">{{ variant.title }}</option>
+            <option value="{{ variant.id }}">{{ variant.title | escape }}</option>
           {% endfor %}
         </select>
         <span class="pointer-events-none absolute top-0 bottom-0 right-0 z-10 m-auto mx-4 block h-6 w-6 text-accent-1">

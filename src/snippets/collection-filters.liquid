@@ -35,7 +35,7 @@
               {{ filter.active_values.size }}
             </span>
 
-            <span>{{ filter.label }}</span>
+            <span>{{ filter.label | escape }}</span>
             <span class="filters__menu--toggle--icon block h-4 w-4">
               {% render 'icons', icon: 'chevron-down' %}
             </span>

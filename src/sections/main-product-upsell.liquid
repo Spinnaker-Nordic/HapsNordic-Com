@@ -34,7 +34,7 @@
               {% for variant in product.variants %}
                 {% if variant.available %}
                   <option value="{{  variant.id }}" price="{{ variant.price | money }}">
-                    {{ variant.title }}
+                    {{ variant.title | escape }}
                   </option>
                 {% endif %}
               {% endfor %}

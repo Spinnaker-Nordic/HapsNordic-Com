@@ -65,13 +65,13 @@
                   {% endfor %}
 
                   {% unless hideOption1 %}
-                    {{ variant.option1 }}
+                    {{ variant.option1 | escape }}
                   {% endunless %}
                   {% unless hideOption2 %}
-                    {{ variant.option2 }}
+                    {{ variant.option2 | escape }}
                   {% endunless %}
                   {% unless hideOption3 %}
-                    {{ variant.option3 }}
+                    {{ variant.option3 | escape }}
                   {% endunless %}
                 </div>
 
