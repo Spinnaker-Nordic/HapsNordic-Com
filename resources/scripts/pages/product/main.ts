@@ -17,6 +17,14 @@ const Component: ComponentType = (node, { emitter }) => {
   let selectedVariant = 0;
 
   safeSticky(node.querySelector<HTMLElement>('[data-product-info]'));
+
+  const setButtonLabel = (button: HTMLButtonElement, label: string) => {
+    const span = document.createElement('span');
+    span.textContent = label;
+    button.textContent = '';
+    button.appendChild(span);
+  };
+
   const updateAddToCartButton = (variant) => {
     const variantInventory = inventory[variant.id];
     const cartVariantQuantity = window.theme.cart.items
@@ -33,9 +41,9 @@ const Component: ComponentType = (node, { emitter }) => {
         ) {
           const buttonText = theme.strings.product.form.all_variants_in_cart.replace(
             '{{ variant }}',
-            variant.title
+            () => variant.title
           );
-          button.innerHTML = `<span>${buttonText}</span>`;
+          setButtonLabel(button, buttonText);
           button.disabled = true;
           if (backInStockButton !== null && button.getAttribute('back-in-stock') === 'sold_out') {
             backInStockButton.hidden = true;
@@ -45,35 +53,35 @@ const Component: ComponentType = (node, { emitter }) => {
           if (backInStockButton !== null && button.getAttribute('back-in-stock') === 'sold_out') {
             backInStockButton.hidden = true;
           }
-          button.innerHTML = `<span>${theme.strings.product.form.addToCart}</span>`;
+          setButtonLabel(button, theme.strings.product.form.addToCart);
           button.disabled = false;
           button.removeAttribute('data-back-in-stock-variant');
         } else if (button.hasAttribute('back-in-stock')) {
           if (button.getAttribute('back-in-stock') === 'sold_out') {
             if (button.getAttribute('back-in-stock-behavior') === 'replace') {
-              button.innerHTML = `<span>${theme.strings.backInStock.getNotifiedButtonLabel}</span>`;
+              setButtonLabel(button, theme.strings.backInStock.getNotifiedButtonLabel);
               button.disabled = false;
               button.setAttribute('data-back-in-stock-variant', variant.id);
             } else {
               backInStockButton.hidden = false;
-              button.innerHTML = `<span>${theme.strings.product.form.soldOut}</span>`;
+              setButtonLabel(button, theme.strings.product.form.soldOut);
               button.disabled = true;
               button.removeAttribute('data-back-in-stock-variant');
             }
           } else {
             backInStockButton.hidden = false;
 
-            button.innerHTML = `<span>${theme.strings.product.form.soldOut}</span>`;
+            setButtonLabel(button, theme.strings.product.form.soldOut);
             button.disabled = true;
             button.removeAttribute('data-back-in-stock-variant');
           }
         } else {
-          button.innerHTML = `<span>${theme.strings.product.form.soldOut}</span>`;
+          setButtonLabel(button, theme.strings.product.form.soldOut);
           button.disabled = true;
           button.removeAttribute('data-back-in-stock-variant');
         }
       } else {
-        button.innerHTML = `<span>${theme.strings.product.form.unavailable}</span>`;
+        setButtonLabel(button, theme.strings.product.form.unavailable);
         button.disabled = true;
         button.removeAttribute('data-back-in-stock-variant');
       }
@@ -86,7 +94,7 @@ const Component: ComponentType = (node, { emitter }) => {
 
     if (variant.compare_at_price > variant.price) {
       compareAtPrice.hidden = false;
-      compareAtPrice.innerHTML = `${formatMoney(variant.compare_at_price)}`;
+      compareAtPrice.textContent = `${formatMoney(variant.compare_at_price)}`;
     } else {
       compareAtPrice.hidden = true;
     }
@@ -178,7 +186,7 @@ const Component: ComponentType = (node, { emitter }) => {
             }
           });
 
-          const swatch = node.querySelector(`[data-variant="${value}"]`);
+          const swatch = node.querySelector(`[data-variant="${CSS.escape(value)}"]`);
           swatch?.setAttribute('data-disabled', `${optionDisabled}`);
         });
       });
