@@ -186,7 +186,7 @@
         "type": "text",
         "id": "google_map_key",
         "label": "Google Map Key",
-        "default": "AIzaSyAinpik_t8Y0tgxai4x7TdBssdYHqMXTOQ"
+        "info": "Enter this store's own Google Maps JavaScript API key, restricted to the store's domains."
       },
       {
         "type": "text",
