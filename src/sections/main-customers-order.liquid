@@ -121,7 +121,7 @@
                   </p>
                   {% unless line_item.product.has_only_default_variant %}
                     <p class="text-sm text-neutral-400">
-                      {{ line_item.variant.title }}
+                      {{ line_item.variant.title | escape }}
                     </p>
                   {% endunless %}
                   {%- if line_item.line_level_discount_allocations != blank -%}

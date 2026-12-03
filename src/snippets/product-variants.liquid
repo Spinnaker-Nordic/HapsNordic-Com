@@ -6,7 +6,7 @@
       {% endif %}
       value="{{ variant.id }}"
     >
-      {{ variant.title }} - {{ variant.price | money }}
+      {{ variant.title | escape }} - {{ variant.price | money }}
     </option>
   {%- endfor -%}
 </select>
@@ -22,7 +22,7 @@
 
     {% for option in product.options_with_values %}
       <div data-option>
-        <p class="mb-3 font-bold">{{ option.name }}</p>
+        <p class="mb-3 font-bold">{{ option.name | escape }}</p>
 
         <ul class="flex flex-wrap gap-2">
           {% for variant in option.values %}
@@ -51,7 +51,7 @@
               <button
                 class="product__variants--swatch"
                 data-index="{{ option.position | minus: 1 }}"
-                data-variant="{{ variant }}"
+                data-variant="{{ variant | escape }}"
                 {% if option.selected_value == variant %}
                   data-selected
                 {% endif %}
@@ -59,7 +59,7 @@
                   data-disabled="true"
                 {% endif %}
               >
-                {{ variant }}
+                {{ variant | escape }}
               </button>
             </li>
           {% endfor %}

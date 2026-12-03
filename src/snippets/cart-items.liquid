@@ -45,10 +45,12 @@
                   class="text-sm text-neutral-500 line-clamp-1 hover:underline"
                   href="{{ line_item.variant.url }}"
                 >
-                  {{- line_item.variant.title -}}
+                  {{- line_item.variant.title | escape -}}
                 </a>
               {% else %}
-                <p class="text-sm text-neutral-500 line-clamp-1">{{ line_item.variant.title }}</p>
+                <p class="text-sm text-neutral-500 line-clamp-1">
+                  {{ line_item.variant.title | escape }}
+                </p>
               {% endif %}
             {%- endunless -%}
           </div>

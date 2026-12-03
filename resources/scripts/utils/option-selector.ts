@@ -129,24 +129,25 @@ class OptionSelector {
       }
 
       if (currentVariant === null) {
-        select.insertAdjacentHTML(
-          'beforeend',
-          `<option value="" disabled selected>${theme.strings.product.form.selectOption.replace(
-            '{{ option }}',
-            option.toLocaleLowerCase()
-          )}</option>`
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        placeholder.textContent = theme.strings.product.form.selectOption.replace(
+          '{{ option }}',
+          option.toLocaleLowerCase()
         );
+        select.append(placeholder);
       }
 
       optionValues.forEach((value) => {
-        select.insertAdjacentHTML(
-          'beforeend',
-          currentVariant
-            ? `<option value="${value}" ${
-                currentVariant.options[index] === value ? 'selected' : ''
-              }>${value}</option>`
-            : `<option value="${value}">${value}</option>`
-        );
+        const optionElement = document.createElement('option');
+        optionElement.value = value;
+        optionElement.textContent = value;
+        if (currentVariant && currentVariant.options[index] === value) {
+          optionElement.selected = true;
+        }
+        select.append(optionElement);
       });
 
       select.addEventListener('change', () => {
