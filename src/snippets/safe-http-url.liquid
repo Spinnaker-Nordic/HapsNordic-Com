@@ -1,0 +1,18 @@
+{%- comment -%}
+  Outputs `url` HTML-escaped when it is an http(s) URL, or prefixed with https:// when it has no scheme.
+  Any other scheme (javascript:, data:, mailto:, ...) outputs nothing.
+  Must stay in sync with resources/scripts/utils/safe-http-url.ts.
+{%- endcomment -%}
+{%- liquid
+  assign safe_url = url | strip
+  assign safe_url_https_prefix = safe_url | downcase | slice: 0, 8
+  assign safe_url_http_prefix = safe_url | downcase | slice: 0, 7
+
+  if safe_url_https_prefix == 'https://' or safe_url_http_prefix == 'http://'
+    echo safe_url | escape
+  elsif safe_url != blank
+    unless safe_url contains ':'
+      echo 'https://' | append: safe_url | escape
+    endunless
+  endif
+-%}

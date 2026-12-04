@@ -1,5 +1,7 @@
 import type { ComponentType } from '@spinnakernordic/micro-components';
 import clear from '@utils/clear';
+import escapeHtml from '@utils/escape-html';
+import safeHttpUrl from '@utils/safe-http-url';
 
 const Component: ComponentType = async (node) => {
   const config = JSON.parse(node.querySelector('[data-stores]').innerHTML);
@@ -92,13 +94,15 @@ const Component: ComponentType = async (node) => {
           content: beachFlagImg,
         });
 
-        const modalContent = `<div class="store-locator-modal" style="min-width:280px;"><div class="store-locator-modal__main"><div class="store-locator-modal__left"><div class=""><h3>${
-          store.company ? store.company : ''
-        }</h3></div><p>${store.address ? store.address : ''}<br>${
-          store.zipcode ? store.zipcode : ''
-        } ${store.city ? store.city : ''}</p><p></div><div class="store-locator-modal__right">${
-          store.website
-            ? `<a target="_blank" href="https://${store.website}">` +
+        const websiteUrl = safeHttpUrl(store.website);
+        const company = escapeHtml(store.company);
+        const address = escapeHtml(store.address);
+        const zipcode = escapeHtml(store.zipcode);
+        const city = escapeHtml(store.city);
+
+        const modalContent = `<div class="store-locator-modal" style="min-width:280px;"><div class="store-locator-modal__main"><div class="store-locator-modal__left"><div class=""><h3>${company}</h3></div><p>${address}<br>${zipcode} ${city}</p><p></div><div class="store-locator-modal__right">${
+          websiteUrl
+            ? `<a target="_blank" href="${escapeHtml(websiteUrl)}">` +
               `<svg width="21px" height="26px" viewBox="0 0 21 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">` +
               `<g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">` +
               `<g id="forhandler" transform="translate(-267.000000, -56.000000)">` +
@@ -112,7 +116,7 @@ const Component: ComponentType = async (node) => {
             : ''
         }${
           store.address && store.zipcode && store.city
-            ? `<a target="_blank" href="https://maps.google.com?daddr=${store.address} ${store.zipcode} ${store.city}">` +
+            ? `<a target="_blank" href="https://maps.google.com?daddr=${address} ${zipcode} ${city}">` +
               `<svg width="20px" height="32px" viewBox="0 0 20 27" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">` +
               `<g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">` +
               `<g id="forhandler" transform="translate(-268.000000, -15.000000)">` +
@@ -154,11 +158,11 @@ const Component: ComponentType = async (node) => {
       countryInput.querySelector('optgroup').insertAdjacentHTML(
         'beforeend',
         `
-        <option value="${country_code}" ${
+        <option value="${escapeHtml(country_code)}" ${
           country_code.toLocaleLowerCase() === window.Shopify.country.toLocaleLowerCase()
             ? 'selected'
             : ''
-        }>${regionNames.of(country_code)}</option>
+        }>${escapeHtml(regionNames.of(country_code))}</option>
       `
       );
     });
@@ -227,7 +231,9 @@ const Component: ComponentType = async (node) => {
       switch (filter) {
         case 'online':
           filteredStores.forEach((filteredStore) => {
-            filteredStore.stores = filteredStore.stores.filter((store) => store.website);
+            filteredStore.stores = filteredStore.stores.filter((store) =>
+              safeHttpUrl(store.website)
+            );
           });
           break;
         case 'offline':
@@ -257,9 +263,11 @@ const Component: ComponentType = async (node) => {
         'beforeend',
         `
           <div class="flex items-center gap-2 sticky top-[var(--sticky-offset,0)] bg-primary-bg py-4">
-            <img src="//cdn.shopify.com/static/images/flags/${store.country_code.toLowerCase()}.svg?width=32" width="32" height="24">
+            <img src="//cdn.shopify.com/static/images/flags/${escapeHtml(
+              store.country_code.toLowerCase()
+            )}.svg?width=32" width="32" height="24">
             <p>
-              ${regionNames.of(store.country_code)}
+              ${escapeHtml(regionNames.of(store.country_code))}
               <span class="text-sm text-accent-1">${
                 store.stores.length > 1
                   ? theme.strings.storeFinder.storesCount.replace(
@@ -275,16 +283,14 @@ const Component: ComponentType = async (node) => {
 
       let storesHTML = '';
       store.stores.forEach((entry) => {
-        const {
-          company = '',
-          address = '',
-          zipcode = '',
-          city = '',
-          website = '',
-          latitude = '',
-        } = entry;
+        const company = escapeHtml(entry.company);
+        const address = escapeHtml(entry.address);
+        const zipcode = escapeHtml(entry.zipcode);
+        const city = escapeHtml(entry.city);
+        const latitude = escapeHtml(entry.latitude);
+        const website = safeHttpUrl(entry.website);
         storesHTML += `
-          <li class="store-list-item rounded border border-accent-2-bg p-6" data-name=${company}  data-latitude=${latitude}>
+          <li class="store-list-item rounded border border-accent-2-bg p-6" data-name="${company}"  data-latitude="${latitude}">
               <h3 class="h5 min-h-[3.12rem] font-bold line-clamp-2">${company}</h3>
               <div class="flex justify-between">
                 <a
@@ -311,7 +317,7 @@ const Component: ComponentType = async (node) => {
                     website !== ''
                       ? `
                     <a
-                      href="${website}"
+                      href="${escapeHtml(website)}"
                       target="_blank"
                       class="block text-accent-2"
                     >

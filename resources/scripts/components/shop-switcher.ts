@@ -1,5 +1,7 @@
 import type { ComponentType } from '@spinnakernordic/micro-components';
+import escapeHtml from '@utils/escape-html';
 import Modal from '@utils/modal';
+import safeHttpUrl from '@utils/safe-http-url';
 
 const Component: ComponentType = async (node) => {
   const { metaStores } = JSON.parse(
@@ -11,22 +13,27 @@ const Component: ComponentType = async (node) => {
   openStorePicker.addEventListener('click', () => modal.close());
 
   const showPopup = (currentStore, suggestionStore) => {
+    const suggestionUrl = safeHttpUrl(suggestionStore.url);
+    if (suggestionUrl === '') return;
+
     const currentStoreElement = node.querySelector<HTMLLIElement>('[data-current]');
     const suggestionStoreElement = node.querySelector<HTMLLIElement>('[data-suggestion]');
     const regionNames = new Intl.DisplayNames([window.Shopify.locale], { type: 'region' });
+    const currentFlag = escapeHtml(currentStore.country_code.toLowerCase());
+    const suggestionFlag = escapeHtml(suggestionStore.country_code.toLowerCase());
 
     currentStoreElement.insertAdjacentHTML(
       'beforeend',
       `
       <button data-close class="grid place-items-center">
         <img 
-          src="//cdn.shopify.com/static/images/flags/${currentStore.country_code.toLowerCase()}.svg?width=120" 
-          srcset="//cdn.shopify.com/static/images/flags/${currentStore.country_code.toLowerCase()}.svg?width=120" 
+          src="//cdn.shopify.com/static/images/flags/${currentFlag}.svg?width=120" 
+          srcset="//cdn.shopify.com/static/images/flags/${currentFlag}.svg?width=120" 
           width="120" 
           height="90" 
           loading="lazy"
         >
-        <p class="mt-3 font-bold">${regionNames.of(currentStore.country_code)}</p>
+        <p class="mt-3 font-bold">${escapeHtml(regionNames.of(currentStore.country_code))}</p>
       </button>
     `
     );
@@ -34,15 +41,15 @@ const Component: ComponentType = async (node) => {
     suggestionStoreElement.insertAdjacentHTML(
       'beforeend',
       `
-      <a href="${suggestionStore.url}" class="grid place-items-center">
+      <a href="${escapeHtml(suggestionUrl)}" class="grid place-items-center">
         <img 
-          src="//cdn.shopify.com/static/images/flags/${suggestionStore.country_code.toLowerCase()}.svg?width=120"
-          srcset="//cdn.shopify.com/static/images/flags/${suggestionStore.country_code.toLowerCase()}.svg?width=120" 
+          src="//cdn.shopify.com/static/images/flags/${suggestionFlag}.svg?width=120"
+          srcset="//cdn.shopify.com/static/images/flags/${suggestionFlag}.svg?width=120" 
           width="120" 
           height="90" 
           loading="lazy"
         >
-        <p class="mt-3 font-bold">${regionNames.of(suggestionStore.country_code)}</p>
+        <p class="mt-3 font-bold">${escapeHtml(regionNames.of(suggestionStore.country_code))}</p>
       </a>
     `
     );
