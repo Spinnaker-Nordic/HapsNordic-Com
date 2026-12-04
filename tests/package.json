@@ -1,0 +1,9 @@
+{
+  "name": "store-locator-xss-tests",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.24.2",
+    "puppeteer-core": "23.11.1"
+  }
+}
