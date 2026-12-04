@@ -106,20 +106,25 @@
 
         <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {% for store in stores %}
+            {%- capture website_href -%}
+              {%- render 'safe-http-url', url: store.website -%}
+            {%- endcapture -%}
             <li
               class="store-list-item rounded border border-accent-2-bg p-6"
-              data-company="{{ store.company }}"
-              data-latitude="{{ store.latitude }}"
+              data-company="{{ store.company | escape }}"
+              data-latitude="{{ store.latitude | escape }}"
             >
-              <h3 class="h5 min-h-[3.12rem] font-bold line-clamp-2">{{ store.company }}</h3>
+              <h3 class="h5 min-h-[3.12rem] font-bold line-clamp-2">
+                {{ store.company | escape }}
+              </h3>
               <div class="flex justify-between">
                 <a
-                  href="https://maps.google.com?daddr={{ store.address }} {{ store.zipcode }} {{ store.city }}"
+                  href="https://maps.google.com?daddr={{ store.address | escape }} {{ store.zipcode | escape }} {{ store.city | escape }}"
                   target="_blank"
                 >
-                  {{ store.address }}
+                  {{ store.address | escape }}
                   <br>
-                  {{ store.zipcode | append: ' ' | append: store.city }}
+                  {{ store.zipcode | append: ' ' | append: store.city | escape }}
                 </a>
 
                 <div class="grid grid-rows-2 items-center justify-center gap-2">
@@ -129,7 +134,7 @@
                       and store.city != blank
                     %}
                       <a
-                        href="https://maps.google.com?daddr={{ store.address }} {{ store.zipcode }} {{ store.city }}"
+                        href="https://maps.google.com?daddr={{ store.address | escape }} {{ store.zipcode | escape }} {{ store.city | escape }}"
                         target="_blank"
                         class="block text-accent-2"
                       >
@@ -138,9 +143,9 @@
                     {% endif %}
                   </div>
                   <div class="h-6 w-6">
-                    {% if store.website != blank %}
+                    {% if website_href != blank %}
                       <a
-                        href="{{ store.website }}"
+                        href="{{ website_href }}"
                         target="_blank"
                         class="block text-accent-2"
                       >

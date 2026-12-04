@@ -28,22 +28,27 @@
           data-scrollable
         >
           {% for store in metaobjectStores %}
-            <li>
-              <a
-                href="{{ store.url }}"
-                class="flex items-center gap-3 rounded border border-accent-2-bg py-2 px-3 transition-colors duration-300 hover:border-primary-text"
-              >
-                <img
-                  src="//cdn.shopify.com/static/images/flags/{{ store.country_code | downcase }}.svg?width=24"
-                  srcset="//cdn.shopify.com/static/images/flags/{{ store.country_code | downcase }}.svg?width=24"
-                  loading="lazy"
-                  width="24"
-                  height="18"
+            {%- capture store_href -%}
+              {%- render 'safe-http-url', url: store.url -%}
+            {%- endcapture -%}
+            {% if store_href != blank %}
+              <li>
+                <a
+                  href="{{ store_href }}"
+                  class="flex items-center gap-3 rounded border border-accent-2-bg py-2 px-3 transition-colors duration-300 hover:border-primary-text"
                 >
+                  <img
+                    src="//cdn.shopify.com/static/images/flags/{{ store.country_code | downcase | escape }}.svg?width=24"
+                    srcset="//cdn.shopify.com/static/images/flags/{{ store.country_code | downcase | escape }}.svg?width=24"
+                    loading="lazy"
+                    width="24"
+                    height="18"
+                  >
 
-                <p>{{ store.name }} ({{ store.currency }})</p>
-              </a>
-            </li>
+                  <p>{{ store.name | escape }} ({{ store.currency | escape }})</p>
+                </a>
+              </li>
+            {% endif %}
           {% endfor %}
         </ul>
       </div>
